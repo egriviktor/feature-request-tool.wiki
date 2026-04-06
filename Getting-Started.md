@@ -5,8 +5,8 @@ Welcome to the feature-request-tool wiki!
 The Feature Request Tool is a community platform designed for sharing and upvoting feature ideas. It allows users to collaborate on the future of the project by suggesting new functionalities and showing support for others' ideas.
 
 ## User Features
-- **Submit Requests**: Share your ideas 5r new features.
-- **Upvote**: Show support for features you want to see implemented (monthly limit of 30 upvotes per user).
+- **Submit Requests**: Share your ideas for new features.
+- **Upvote**: Show support for features you want to see implemented (monthly limit of 5 upvotes per user).
 - **Track Status**: Keep an eye on the development progress of your favorite requests.
 
 ## Admin Features
@@ -17,6 +17,4 @@ The Feature Request Tool is a community platform designed for sharing and upvoti
 
 ## How to Run
 To start the local development server, run the following command in your terminal:
-```bash
-npm run dev
-```
+`npm run dev`
