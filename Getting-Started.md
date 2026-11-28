@@ -1,23 +1,74 @@
-Welcome to the feature-request-tool wiki!
 # Getting Started
 
-## Introduction
-The Feature Request Tool is a community platform designed for sharing and upvoting feature ideas. It allows users to collaborate on the future of the project by suggesting new functionalities and showing support for others' ideas.
+This guide covers how to install, run locally, and deploy the **Feature Request Tool (ShareYourIdeas)**. For a full feature and architecture overview, see [[Home]].
 
-## User Features
-- **Submit Requests**: Share your ideas for new features. See similar requests while typing to avoid duplicates.
-- **Upvote & Revoke**: Show support for features you want to see implemented (monthly limit of 5 upvotes per user). You can revoke your upvote if you change your mind.
-- **Discussions**: Participate in discussions via the 'Discussion' section on each request detail page.
-- **Track Status**: Keep an eye on the development progress of your favorite requests.
+---
 
-## Admin Features
-- **Admin Panel**: Secure access for managing the project roadmap.
-- **Status Management**: Update request statuses (e.g., New, Accepted, Rejected, etc.) to keep the community informed.
-- **Export to CSV**: Download requests with custom date filters for offline analysis.
-- **Administrative Actions**: Merge duplicate tickets or moderate discussions by deleting inappropriate comments.
+## Prerequisites
 
-## How to Run
-To start the local development server, run the following command in your terminal:
-```bash
-npm run dev
-```
+- **Node.js** (v18 or later recommended)
+- **npm** (included with Node.js)
+- **Git**
+
+---
+
+## Running Locally
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/egriviktor/feature-request-tool.git
+   cd "feature-request-tool/Feature request tool"
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+   Open the local URL shown in your terminal (typically `http://localhost:5173`).
+
+4. **Build for production** (optional):
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+---
+
+## Quick Usage Walkthrough
+
+1. **Sign In**:
+   - Create a regular account at `/register` and log in at `/login`, **or**
+   - Sign in as an administrator at `/admin/login` using the pre-seeded demo account (`viktor@example.com` / `1234`), or create a new admin account at `/admin/register`.
+2. **Submit or Upvote Ideas**:
+   - Start typing in **What's your idea?** to check for similar existing requests before submitting.
+   - Upvote up to **5** requests per calendar month; click an upvoted button again to revoke your vote.
+3. **Discuss Requests**:
+   - Click any row in the board to open `/feature/:id` and post comments in the **Discussion** section.
+4. **Manage as Admin**:
+   - Update request statuses on the detail page.
+   - Use **Enter Merge Mode** on the main board to consolidate duplicate tickets.
+   - Filter by date range (`7d`, `14d`, `30d`, or custom dates) and click **Export** to download a CSV report.
+
+---
+
+## Deploying to Netlify
+
+The repository is pre-configured for **Netlify** hosting (live deployment: [venerable-sunflower-4e4bfe.netlify.app](https://venerable-sunflower-4e4bfe.netlify.app)).
+
+1. In Netlify, choose **Add new site** → **Import an existing project** → **GitHub**, and select `egriviktor/feature-request-tool`.
+2. Configure the build settings:
+   - **Base directory**: `Feature request tool`
+   - **Build command**: `npm run build`
+   - **Publish directory**: `dist`
+   - **Branch to deploy**: `main`
+3. **SPA Routing**: The project includes `public/_redirects` containing:
+   ```text
+   /* /index.html 200
+   ```
+   Vite copies this file into `dist/` during `npm run build` so React Router routes (such as `/login`, `/admin/login`, and `/feature/:id`) resolve cleanly without 404 errors on refresh.
+4. Click **Deploy** — future pushes to `main` will trigger automatic redeploys.
